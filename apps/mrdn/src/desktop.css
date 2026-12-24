@@ -1,0 +1,2137 @@
+/* The desktop uses transparent chrome around opaque reading and working surfaces. */
+@media print {
+  .deskBar,
+  .desktopDock,
+  .mobileDock,
+  .desktopArt,
+  .bottomMist {
+    display: none !important;
+  }
+}
+@media screen {
+  body {
+    --deskEdge: clamp(14px, 1.45vw, 26px);
+    --dockRoom: 98px;
+    --inkStrong: #172039;
+    --deskMuted: #525e79;
+    --deskCard: #fff;
+    --deskText: #222942;
+    --deskShadow: 0 2px 4px #23346209, 0 9px 26px #26346412;
+    --deskGlow: inset 0 1px 1px #fffffff2, inset 1px 0 1px #ffffffc9, inset -1px -2px 2px #ffffff5e;
+    --deskLine: #ffffffbc;
+    --liquidFill: linear-gradient(133deg, #ffffff99 0%, #ffffff2b 26%, #ffffff12 62%, #ffffff58), #ffffff55;
+    --glassBlur: blur(var(--deskBlur, 24px)) saturate(150%);
+    --frost: var(--glassBlur);
+    --liftDesk: 0 10px 32px #34509217, 0 1px 4px #4561b512;
+    --spring: cubic-bezier(0.23, 1.45, 0.45, 1);
+    --lit: color-mix(in srgb, var(--a) 10%, var(--bg));
+  }
+  body[data-theme='dark'] {
+    --inkStrong: #f4f6ff;
+    --deskMuted: #c1c8de;
+    --deskCard: #20243a;
+    --deskText: #f2f4ff;
+    --deskShadow: 0 5px 24px #070f241f, 0 1px 3px #080a1940;
+    --deskGlow: inset 0 1px 1px #ffffff30, inset 1px 0 1px #ffffff12;
+    --deskLine: #ffffff20;
+    --liquidFill: linear-gradient(133deg, #ffffff12, #ffffff03 37%, #ffffff02 67%, #ffffff0a), #171932ac;
+    --liftDesk: 0 9px 24px #070a1d26;
+    --lit: color-mix(in srgb, var(--a) 21%, var(--bg));
+  }
+  .desktopArt {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+    overflow: hidden;
+  }
+  body[data-wall='lagoon'] .desktopArt {
+    filter: hue-rotate(-53deg) saturate(0.85);
+  }
+  body[data-wall='mist'] .desktopArt svg {
+    opacity: 0.19;
+  }
+  body[data-theme='dark'] .desktopArt {
+    background: #11142c;
+  }
+  body[data-theme='dark'] .desktopArt svg {
+    opacity: 0.38;
+    filter: saturate(1.6) brightness(0.59);
+  }
+  body[data-theme='dark'][data-wall='mist'] .desktopArt svg {
+    opacity: 0.07;
+  }
+  body:not([data-module='tools']) .desktopArt svg {
+    opacity: 0.32;
+  }
+  body[data-theme='dark']:not([data-module='tools']) .desktopArt svg {
+    opacity: 0.13;
+  }
+  body[data-module='tools'] {
+    background: var(--sky);
+  }
+  #app {
+    padding: var(--deskEdge) var(--deskEdge) 0;
+    gap: var(--deskEdge);
+  }
+  #app > main {
+    gap: 0;
+    position: relative;
+  }
+  .material,
+  main > .top.deskBar,
+  body #sidebar,
+  body.navopen #sidebar {
+    background: var(--liquidFill);
+    -webkit-backdrop-filter: var(--glassBlur);
+    backdrop-filter: var(--glassBlur);
+    border: 1px solid var(--deskLine);
+    box-shadow: var(--deskGlow), var(--liftDesk);
+  }
+  .deskBar,
+  .barLeft,
+  .barRight,
+  .teamSwitch,
+  .deskBrand,
+  .deskFind,
+  .deskBtn,
+  .deskQuick,
+  .welcome,
+  .miniHead,
+  .todayData,
+  .focusData,
+  .weatherLine,
+  .launchLine,
+  .launchGroup,
+  .launchSwitch,
+  .categorySelect,
+  .flipTitle,
+  .flipControls,
+  .desktopDock,
+  .mobileDock,
+  .userBubble,
+  .designBtn,
+  .widgetName,
+  .tileOpen,
+  .detailPreview,
+  .toneOptions,
+  .commandField,
+  .glassOptions,
+  .captureSwitch {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  main > .top.deskBar,
+  .chatPage main > .top.deskBar {
+    display: grid;
+    grid-template-columns: 1fr minmax(230px, 34%) 1fr;
+    gap: 18px;
+    z-index: 7;
+    position: relative;
+    min-height: 64px;
+    height: auto;
+    border-radius: 34px;
+    padding: 9px 16px;
+  }
+  .barLeft {
+    gap: 12px;
+  }
+  .barRight {
+    justify-content: flex-end;
+    gap: 9px;
+  }
+  .deskBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    justify-content: center;
+    color: var(--deskText);
+    flex: none;
+  }
+  .deskBrand {
+    color: var(--inkStrong);
+    font-size: 1.12rem;
+    letter-spacing: 0.045em;
+    gap: 7px;
+    flex: none;
+  }
+  .deskBrand svg {
+    width: 35px;
+    height: 35px;
+  }
+  .deskBrand b {
+    font-weight: 770;
+  }
+  .deskBrand ellipse:first-child {
+    stroke: #9782fa;
+  }
+  .deskBrand ellipse:nth-child(2) {
+    stroke: #8e75f7;
+  }
+  .deskBrand ellipse:last-child {
+    stroke: #5947d9;
+  }
+  .barSplit {
+    height: 19px;
+    width: 1px;
+    background: color-mix(in srgb, var(--inkStrong) 18%, transparent);
+    margin-inline: 4px;
+  }
+  .teamSwitch {
+    gap: 5px;
+    color: var(--deskText);
+    font-size: 0.9rem;
+    font-weight: 560;
+  }
+  .history {
+    gap: 0;
+    margin: 0;
+  }
+  .history .iconbtn {
+    width: 28px;
+    height: 32px;
+  }
+  .deskBar .deskFind {
+    height: 41px;
+    gap: 10px;
+    padding: 0 9px 0 16px;
+    border-radius: 25px;
+    justify-content: start;
+    background: color-mix(in srgb, var(--bg) 61%, transparent);
+    border: 1px solid var(--deskLine);
+    box-shadow: inset 0 1px 3px #41519410;
+    color: var(--deskMuted);
+    font-size: 0.9rem;
+    font-weight: 450;
+  }
+  .deskFind > span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .deskFind kbd {
+    height: 25px;
+    display: grid;
+    place-items: center;
+    min-width: 49px;
+    font-weight: 540;
+    border-radius: 9px;
+    padding: 2px 7px;
+    background: var(--lens);
+    color: var(--deskMuted);
+  }
+  .deskQuick {
+    height: 39px;
+    padding: 0 15px 0 12px;
+    white-space: nowrap;
+    background: var(--a);
+    color: white;
+    font-weight: 580;
+    gap: 6px;
+    border-radius: 24px;
+    box-shadow:
+      0 3px 9px var(--lilac),
+      inset 0 1px 1px #ffffff66;
+  }
+  .deskQuick:hover,
+  .startFocus:hover {
+    filter: brightness(0.95);
+    color: #fff;
+  }
+  .deskBtn:hover,
+  .deskFind:hover,
+  .designBtn:hover {
+    background-color: var(--pane);
+    color: var(--active);
+  }
+  .userBubble {
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--deskLine);
+    margin: 0 1px 0 3px;
+  }
+  .barRight .bell.has:after {
+    right: 7px;
+    top: 5px;
+    background: #fd4660;
+  }
+  body:not([data-module='tools']) .deskBar {
+    margin-bottom: 15px;
+  }
+  body:not([data-module='tools']) .deskBar .teamSwitch,
+  body:not([data-module='tools']) .barSplit {
+    display: none;
+  }
+  body:not([data-module='tools']) #app > main {
+    padding-bottom: var(--dockRoom);
+  }
+  #app > main > :is(.view, .editor, .glassRoom):not(.launcher) {
+    border-radius: 25px;
+    background: color-mix(in srgb, var(--bg) 69%, transparent);
+    border: 1px solid var(--deskLine);
+    box-shadow: var(--deskShadow);
+  }
+  #app > main > :is(.editor, .glassRoom) {
+    overflow: hidden;
+  }
+  .glassRoom .chatIndex {
+    background: var(--deskCard);
+  }
+  .chatPage .chatFoot,
+  .chatPage .chatIndexTitle {
+    display: none;
+  }
+  .chatListTitle {
+    margin-top: 14px;
+  }
+  .deskBar .xclock {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .deskBar:has(.xclock) .deskQuick {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 38px;
+    flex: none;
+  }
+  @media (min-width: 761px) {
+    body:not(.navhidden, .chatPage, [data-module='tools']) .deskBrand {
+      display: none;
+    }
+    body:not(.navhidden, .chatPage, [data-module='tools']) .deskBar .history {
+      display: flex;
+    }
+    body:not(.navhidden, .chatPage, [data-module='tools']) .deskBar .barLeft {
+      gap: 6px;
+    }
+  }
+  body #sidebar {
+    z-index: 9;
+    border-radius: 26px;
+    margin-bottom: var(--deskEdge);
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--railBase) 45%, transparent);
+  }
+  #sidebar .logo {
+    height: 74px;
+  }
+  #sidebar .profile {
+    min-height: 68px;
+  }
+  #sidebar .logo .productLockup strong {
+    font-size: 1.08rem;
+  }
+  body[data-module='tools'] #sidebar {
+    display: none;
+  }
+  body[data-module='tools'].navopen #sidebar,
+  body.chatPage.navopen #sidebar,
+  body.navopen #sidebar {
+    display: flex;
+    position: fixed;
+    inset: var(--deskEdge) auto var(--deskEdge) var(--deskEdge);
+    width: min(305px, 88vw);
+    margin: 0;
+    z-index: 51;
+    background-color: color-mix(in srgb, var(--railBase) 72%, transparent);
+  }
+  body.navopen .veil {
+    position: fixed;
+    inset: 0;
+    display: block;
+    background: var(--veil);
+    z-index: 50;
+  }
+  body.navopen #sidebar > nav,
+  body #sidebar nav {
+    overscroll-behavior: contain;
+  }
+  .bottomMist {
+    position: fixed;
+    inset: auto 0 0;
+    height: calc(var(--dockRoom) + 14px);
+    pointer-events: none;
+    mask-image: linear-gradient(transparent, black 83%);
+    -webkit-mask-image: linear-gradient(transparent, black 83%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 8;
+  }
+  .desktopDock,
+  .mobileDock {
+    position: fixed;
+    bottom: max(17px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 14px;
+    gap: 12px;
+    border-radius: 29px;
+    z-index: 12;
+    overflow: visible;
+    flex: none;
+  }
+  .desktopDock {
+    max-width: calc(100vw - 32px);
+    box-shadow:
+      var(--deskGlow),
+      0 13px 42px #232b8136;
+    gap: clamp(7px, 1vw, 15px);
+  }
+  .mobileDock {
+    display: none;
+  }
+  .desktopDock i {
+    height: 34px;
+    flex: none;
+    width: 1px;
+    background: color-mix(in srgb, var(--inkStrong) 18%, transparent);
+    box-shadow: 1px 0 var(--deskLine);
+    margin: 0 1px;
+  }
+  .dockItem,
+  .dockGear {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    width: clamp(38px, 4vw, 49px);
+    height: clamp(38px, 4vw, 49px);
+    border-radius: 15px;
+    transform-origin: 50% 95%;
+    transition: transform 0.27s var(--spring);
+  }
+  .dockGear {
+    color: var(--deskText);
+    background: var(--pane);
+    box-shadow:
+      var(--deskGlow),
+      0 2px 6px #20276216;
+  }
+  .dockItem small,
+  .tileCount {
+    color: white;
+    background: #ed3f60;
+    font-size: 0.75rem;
+    font-weight: 650;
+    border-radius: 16px;
+    padding: 2px 5px;
+    min-width: 18px;
+    line-height: 1.2;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .dockItem small {
+    position: absolute;
+    right: -4px;
+    top: -4px;
+    box-shadow: 0 0 0 1.5px var(--deskLine);
+  }
+  .dockItem[aria-current]:after {
+    position: absolute;
+    content: '';
+    bottom: -7px;
+    height: 4px;
+    width: 13px;
+    border-radius: 10px;
+    background: var(--inkStrong);
+  }
+  .dockTip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    padding: 6px 10px;
+    pointer-events: none;
+    opacity: 0;
+    background: var(--deskCard);
+    color: var(--inkStrong);
+    border-radius: 11px;
+    font-size: 0.77rem;
+    box-shadow: var(--deskShadow);
+    transition: opacity 0.18s;
+    white-space: nowrap;
+  }
+  .dockItem:focus-visible .dockTip {
+    opacity: 1;
+  }
+  #notice {
+    z-index: 62;
+    bottom: calc(var(--dockRoom) + 8px);
+  }
+  .launcher {
+    margin: 0 calc(-1 * var(--deskEdge));
+    scrollbar-width: thin;
+    scroll-padding-bottom: var(--dockRoom);
+  }
+  .launchBody {
+    max-width: 1176px;
+    padding: clamp(25px, 4.2vh, 62px) 36px calc(var(--dockRoom) + 20px);
+    margin: 0 auto;
+  }
+  .welcome {
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 clamp(19px, 2.9vh, 32px);
+  }
+  .welcome h1 {
+    font-size: clamp(1.9rem, 2.75vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.054em;
+    line-height: 1.16;
+    color: var(--inkStrong);
+    overflow-wrap: anywhere;
+  }
+  .welcome p {
+    margin: 8px 0 0;
+    font-size: 0.96rem;
+    color: var(--deskMuted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .designBtn {
+    gap: 8px;
+    font-weight: 550;
+    padding: 0 16px;
+    border-radius: 23px;
+    height: 41px;
+    color: var(--inkStrong);
+    white-space: nowrap;
+  }
+  .widgets {
+    display: grid;
+    grid-template-columns: 1.17fr 1fr 1fr;
+    gap: 17px;
+  }
+  .widgets:has(> :only-child) {
+    grid-template-columns: minmax(0, 430px);
+  }
+  .widgets:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .miniPanel,
+  .tileFront,
+  .tileBack,
+  .emptyLaunch {
+    color: var(--deskText);
+    background: var(--deskCard);
+    border: 1px solid var(--edge);
+    box-shadow: var(--deskShadow);
+  }
+  .miniPanel {
+    min-width: 0;
+    position: relative;
+    height: clamp(143px, 17.6vh, 168px);
+    padding: 17px 22px 21px;
+    border-radius: 25px 14px 25px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .miniHead {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .miniHead .deskBtn {
+    margin-right: -6px;
+    height: 31px;
+    width: 31px;
+    color: var(--deskMuted);
+    background: var(--soft);
+  }
+  .widgetName,
+  .weatherLine {
+    color: var(--deskText);
+    font-weight: 630;
+    letter-spacing: -0.025em;
+    font-size: 1rem;
+    gap: 9px;
+    text-align: left;
+  }
+  .widgetName svg {
+    color: var(--active);
+    width: 21px;
+    height: 21px;
+  }
+  .todayData {
+    gap: 16px;
+    min-height: 65px;
+  }
+  .todayData > div {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+  }
+  .todayData > div > b {
+    font-size: 1rem;
+    letter-spacing: -0.024em;
+  }
+  .todayData > div > button {
+    font-size: 0.88rem;
+    justify-self: start;
+  }
+  .nextTodo {
+    font-weight: 445;
+    line-height: 1.45;
+    color: var(--deskMuted);
+    overflow-wrap: anywhere;
+    text-align: left;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .todayRing {
+    position: relative;
+    flex: none;
+    width: clamp(62px, 7.5vh, 74px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(var(--a) var(--angle), var(--lit) 0);
+    font-variant-numeric: tabular-nums;
+  }
+  .todayRing:before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: var(--deskCard);
+  }
+  .todayRing:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--a);
+  }
+  .todayRing b {
+    position: relative;
+    font-size: 1.26rem;
+    letter-spacing: -0.045em;
+  }
+  .todayRing span {
+    color: var(--deskMuted);
+    font-size: 0.85rem;
+    font-weight: 540;
+    margin-left: 1px;
+  }
+  .focusData {
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .focusData > div {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    min-width: 0;
+    gap: 3px;
+  }
+  .countTime {
+    font-size: clamp(2rem, 3.12vw, 2.7rem);
+    line-height: 1.1;
+    font-weight: 650;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+    color: var(--inkStrong);
+  }
+  .liveCounter {
+    font-size: clamp(1.55rem, 2.55vw, 2.15rem);
+  }
+  .focusData .ellipsis {
+    color: var(--deskMuted);
+    font-size: 0.89rem;
+    max-width: 100%;
+  }
+  .startFocus {
+    border-radius: 50%;
+    width: 49px;
+    height: 49px;
+    color: white;
+    background: var(--a);
+    box-shadow:
+      0 6px 14px var(--lilac),
+      inset 0 1px 2px #ffffff78;
+    flex: none;
+  }
+  .startFocus svg {
+    fill: currentColor;
+  }
+  .startFocus[data-a='@lFocus'] svg {
+    transform: translateX(1px);
+  }
+  .weatherPanel {
+    align-items: start;
+    gap: 0;
+    isolation: isolate;
+    background: #d8eeff;
+    color: #1b315c;
+    border-color: #ffffff8f;
+  }
+  .weatherPanel:hover {
+    color: #1b315c;
+  }
+  .weatherArt {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  .weatherLine {
+    margin-top: 5px;
+    max-width: 100%;
+    color: inherit;
+  }
+  .weatherPanel strong {
+    letter-spacing: -0.06em;
+    font-size: clamp(2rem, 3vw, 2.5rem);
+    line-height: 1.1;
+    margin: auto 0 3px;
+  }
+  .condition {
+    display: block;
+    font-weight: 530;
+    font-size: 0.83rem;
+    text-align: left;
+    line-height: 1.35;
+    max-width: 75%;
+  }
+  .launchLine {
+    gap: 17px;
+    margin: clamp(23px, 3.6vh, 48px) 0 17px;
+    justify-content: flex-start;
+  }
+  .launchLine h2 {
+    font-size: 1.38rem;
+    letter-spacing: -0.04em;
+    color: var(--inkStrong);
+  }
+  .launchGroup {
+    margin-left: auto;
+    gap: 12px;
+  }
+  .launchSwitch,
+  .categorySelect {
+    padding: 4px;
+    border-radius: 24px;
+    gap: 3px;
+    height: 41px;
+    color: var(--inkStrong);
+  }
+  .launchSwitch button {
+    height: 31px;
+    padding: 0 15px;
+    color: inherit;
+    font-weight: 510;
+    font-size: 0.875rem;
+    border-radius: 19px;
+  }
+  .launchSwitch button[aria-pressed='true'] {
+    background: var(--deskCard);
+    color: var(--active);
+    box-shadow: 0 2px 6px #3a44751a;
+    font-weight: 650;
+  }
+  .layoutSwitch button {
+    width: 36px;
+    padding: 0;
+  }
+  .categorySelect {
+    flex-direction: row;
+    gap: 5px;
+    position: relative;
+    padding-inline: 14px;
+    font-weight: 540;
+  }
+  .categorySelect option {
+    color: var(--deskText);
+    background: var(--deskCard);
+  }
+  .categorySelect select {
+    appearance: none;
+    border: 0;
+    background: none;
+    padding: 3px 0;
+    font-weight: 510;
+    color: inherit;
+    border-radius: 22px;
+    font-size: 0.875rem;
+    min-width: 0;
+    cursor: pointer;
+    width: auto;
+    text-align: center;
+  }
+  .categorySelect svg {
+    pointer-events: none;
+  }
+  .launchGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .appTile {
+    position: relative;
+    min-width: 0;
+    perspective: 1000px;
+    height: clamp(92px, 11.2vh, 114px);
+    border-radius: 22px 13px 22px 22px;
+  }
+  .tileSheet {
+    position: relative;
+    transform-style: preserve-3d;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    transition: transform 0.44s cubic-bezier(0.22, 0.82, 0.22, 1.1);
+  }
+  .tileFront,
+  .tileBack {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: box-shadow 0.22s;
+  }
+  .tileOpen {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    padding: 14px 22px 14px 17px;
+    gap: 14px;
+    justify-content: flex-start;
+    text-align: left;
+    color: inherit;
+  }
+  .tileLabel {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+  }
+  .tileLabel strong {
+    display: flex;
+    align-items: center;
+    font-size: 1.025rem;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    gap: 7px;
+  }
+  .tileLabel > span {
+    font-size: 0.825rem;
+    font-weight: 455;
+    color: var(--deskMuted);
+    line-height: 1.36;
+  }
+  .tileCount {
+    font-size: 0.75rem;
+  }
+  .tileMore {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    width: 32px;
+    height: 28px;
+    border-radius: 14px;
+    color: var(--deskMuted);
+  }
+  .tileMore:hover,
+  .miniHead .deskBtn:hover,
+  .tileBack button:hover {
+    background: var(--lit);
+    color: var(--active);
+  }
+  .tileStar {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    color: #df941b;
+    pointer-events: none;
+  }
+  .tileStar svg,
+  .marked[title*='favorit'] svg {
+    fill: currentColor;
+  }
+  .appGlyph {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    color: white;
+    flex: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--pigment), white 23%),
+      var(--pigment) 55%,
+      color-mix(in srgb, var(--pigment), #1d155b 14%)
+    );
+    box-shadow:
+      0 5px 10px color-mix(in srgb, var(--pigment) 19%, transparent),
+      inset 0 1px 1px #ffffff99,
+      inset 0 -2px 3px #25358621;
+    overflow: hidden;
+  }
+  .appGlyph:before {
+    content: '';
+    position: absolute;
+    inset: -28% -48% 37% -14%;
+    border-radius: 0 0 65% 40%;
+    transform: rotate(-17deg);
+    background: linear-gradient(160deg, #fff4, #fff1);
+    z-index: -1;
+  }
+  .appGlyph svg {
+    stroke-width: 1.95;
+    filter: drop-shadow(0 1px 1px #283b8029);
+  }
+  .dockItem .appGlyph {
+    width: 100%;
+    height: 100%;
+    border-radius: 29%;
+  }
+  .dockItem[data-v='tools'] .appGlyph {
+    background: linear-gradient(145deg, #504d79, #292843);
+  }
+  .dockItem[data-v='tools'] svg rect {
+    fill: white;
+    stroke-width: 1;
+  }
+  .isFlipped .tileSheet,
+  .tileBack {
+    transform: rotateY(180deg);
+  }
+  .tileBack {
+    padding: 9px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .flipTitle,
+  .flipControls {
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .flipTitle {
+    padding-left: 6px;
+    font-size: 0.915rem;
+  }
+  .tileBack .deskBtn {
+    width: 33px;
+    height: 33px;
+    background: var(--soft);
+  }
+  .flipTitle .deskBtn {
+    height: 26px;
+    width: 26px;
+    background: transparent;
+  }
+  .tileBack .marked,
+  .miniDetails {
+    color: var(--active);
+    background: var(--lit);
+  }
+  .miniDetails {
+    border-radius: 18px;
+    font-size: 0.82rem;
+    font-weight: 620;
+    height: 33px;
+    padding-inline: 12px;
+  }
+  .moving {
+    opacity: 0.55;
+  }
+  .dropCard {
+    outline: 2px dashed var(--active);
+    outline-offset: 3px;
+  }
+  .launchGrid.icons {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  .icons .appTile {
+    height: 132px;
+    border-radius: 21px;
+  }
+  .icons .tileFront {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+  }
+  .icons .tileOpen {
+    flex-direction: column;
+    padding: 13px 2px;
+    gap: 10px;
+    align-items: center;
+  }
+  .icons .tileLabel > span {
+    display: none;
+  }
+  .icons .tileLabel strong {
+    font-size: 0.91rem;
+    background: var(--pane);
+    border-radius: 30px;
+    padding: 4px 11px;
+    color: var(--inkStrong);
+  }
+  .icons .appGlyph {
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+  }
+  .icons .appGlyph svg {
+    width: 32px;
+    height: 32px;
+  }
+  .icons .tileMore {
+    right: calc(50% - 55px);
+    top: 3px;
+    background: var(--deskCard);
+    box-shadow: var(--deskShadow);
+    width: 28px;
+  }
+  .icons .tileStar {
+    top: 5px;
+    left: calc(50% - 45px);
+    bottom: auto;
+  }
+  .icons .flipControls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  .icons .tileBack {
+    justify-content: center;
+  }
+  .emptyLaunch {
+    grid-column: 1/-1;
+    display: grid;
+    justify-items: center;
+    gap: 15px;
+    padding: 30px;
+    border-radius: 22px;
+  }
+}
+
+@media screen {
+  /* Work content is opaque, even on a liquid desktop. */
+  body
+    :is(
+      .dayBlock,
+      .taskStrip,
+      .dayRun,
+      .timeGroup,
+      .moduleItem,
+      .inside > .results,
+      .docmenu button,
+      .xtools button,
+      .xbox:not(.readbox),
+      .xboard > div,
+      .bucket,
+      .xfocus,
+      .xdrop,
+      .xhours > div,
+      .inside > .empty,
+      .xcal > div:not(.xactive),
+      .xboard .xtask,
+      .xweek,
+      .hoursBoard,
+      .editor .props,
+      .glassRoom .details
+    ) {
+    background: var(--deskCard);
+    box-shadow: var(--rest);
+    border-color: var(--border);
+  }
+  .inside .titleline .textbtn,
+  .dayTools .outline,
+  .inside .outline,
+  .fields .outline,
+  .inside .progress,
+  .fields .xbox {
+    background-color: var(--deskCard);
+  }
+  body #modal:not(.sideDialog, .commandBox),
+  body
+    #modal
+    .fields
+    :is(textarea, select, input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'])),
+  body .inside .xline :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), select),
+  body .inside .xcal .xactive,
+  body .dayAdd {
+    background-color: var(--deskCard);
+  }
+  body #modal:not(.sideDialog, .commandBox) {
+    background-image: none;
+  }
+  body .inside .xcal .xactive {
+    background: var(--lite);
+  }
+  .dayAdd,
+  body .editor :is(.toolbar, .formula, .edhead, .stats) {
+    background: var(--deskCard);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .view select,
+  .fields select,
+  .editor select,
+  body .xline select,
+  body .toolbar select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%238585aa' stroke-width='1.7' d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    padding-right: 28px;
+  }
+  .categorySelect select {
+    background-image: none;
+    padding-right: 0;
+  }
+  body .inside select[data-option] {
+    padding-right: 26px;
+  }
+  .toolbar .bare,
+  .inside .bare {
+    line-height: 1.3;
+  }
+  .view.daily .dayBody,
+  .inside {
+    padding-bottom: 32px;
+  }
+  body #modal.sideDialog {
+    position: fixed;
+    inset: var(--deskEdge) var(--deskEdge) var(--deskEdge) auto;
+    width: min(414px, 94vw);
+    max-height: none;
+    height: calc(100dvh - var(--deskEdge) * 2);
+    margin: 0;
+    background: color-mix(in srgb, var(--deskCard) 84%, transparent);
+    box-shadow: var(--deskGlow), var(--lift);
+  }
+  #modal.sideDialog #form {
+    height: 100%;
+    max-height: 100%;
+  }
+  #modal.sideDialog .fields {
+    flex: 1;
+    gap: 18px;
+  }
+  #modal .paneltitle {
+    font-size: 1.12rem;
+    letter-spacing: -0.025em;
+  }
+  .sideDialog .fields fieldset,
+  .tileDialog fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+  }
+  .sideDialog .fields legend,
+  .tileDialog legend {
+    font-size: 0.9rem;
+    color: var(--deskText);
+    font-weight: 630;
+    padding: 0;
+    margin-bottom: 10px;
+  }
+  .sideDialog .fields .tick {
+    gap: 9px;
+    font-size: 0.9rem;
+  }
+  .sideDialog .fields p,
+  .captureBox small,
+  .sideDialog small {
+    font-size: 0.845rem;
+    line-height: 1.55;
+    color: var(--deskMuted);
+  }
+  .detailPreview {
+    gap: 16px;
+    margin-block: 8px;
+  }
+  .detailPreview h2 {
+    font-size: 1.4rem;
+    letter-spacing: -0.045em;
+    margin: 4px 0;
+  }
+  .detailPreview .appGlyph {
+    width: 63px;
+    height: 63px;
+    border-radius: 19px;
+  }
+  #modal.sideDialog.appDetail .fields {
+    gap: 13px;
+  }
+  .sideDialog .fields h3 {
+    margin-top: 8px;
+  }
+  .toneOptions {
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .toneSwatch,
+  .chooseIcon label,
+  .wallSelect label,
+  .glassOptions label,
+  .captureSwitch label {
+    cursor: pointer;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+  }
+  :is(.toneOptions, .chooseIcon, .wallSelect, .glassOptions, .captureSwitch) label input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  :is(.toneOptions, .chooseIcon, .wallSelect, .glassOptions, .captureSwitch) label:has(:focus-visible) {
+    outline: 2px solid var(--active);
+    outline-offset: 2px;
+  }
+  .toneSwatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--swatch);
+    color: white;
+    box-shadow: inset 0 0 0 1px #232b641a;
+  }
+  .toneSwatch:not(:has(:checked)):not(:first-child) svg {
+    opacity: 0;
+  }
+  .toneSwatch:has([value='']) {
+    color: var(--deskText);
+  }
+  .toneSwatch:has(:checked) {
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--active);
+  }
+  .chooseIcon,
+  .wallSelect,
+  .glassOptions {
+    display: grid;
+    gap: 8px;
+  }
+  .chooseIcon {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .chooseIcon label {
+    height: 42px;
+    background: var(--soft);
+    border-radius: 12px;
+  }
+  .chooseIcon label:has(:checked) {
+    color: var(--active);
+    background: var(--lit);
+    outline: 2px solid var(--active);
+  }
+  .sideDialog fieldset.wallSelect {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .wallIcon {
+    height: 51px;
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--border);
+    background: linear-gradient(150deg, #b3cfff, #dfecff 47%, #cfccff 48%, #a8a0fa 67%, #6c84f0 68%, #8989ef);
+  }
+  .wallIcon.lagoon {
+    filter: hue-rotate(-53deg);
+  }
+  .wallIcon.mist {
+    background: linear-gradient(120deg, #edf4ff, #e0e3fc);
+  }
+  .wallSelect label:has(:checked) span {
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--active);
+  }
+  .wallSelect label {
+    gap: 10px;
+    font-size: 0.83rem;
+    border-radius: 12px;
+  }
+  .zoneChoice {
+    display: grid;
+    gap: 5px;
+  }
+  .zoneChoice small {
+    display: none;
+  }
+  .designDialog:has([name='theme'] option[value='schedule']:checked) .zoneChoice small {
+    display: block;
+  }
+  .glassOptions,
+  .captureSwitch {
+    padding: 4px;
+    background: var(--soft);
+    border-radius: 20px;
+    gap: 3px;
+  }
+  .glassOptions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .glassOptions label,
+  .captureSwitch label {
+    display: flex;
+    border-radius: 20px;
+    height: 35px;
+    font-size: 0.854rem;
+    flex-direction: row;
+    flex: 1;
+    gap: 6px;
+  }
+  :is(.glassOptions, .captureSwitch) label:has(:checked) {
+    background: var(--deskCard);
+    box-shadow: var(--rest);
+    color: var(--active);
+    font-weight: 620;
+  }
+  .captureBox:has([value='note']:checked) #captureDate {
+    display: none;
+  }
+  #captureDate small {
+    display: block;
+    margin-top: 6px;
+  }
+  .blurControl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .blurControl output {
+    font-weight: 550;
+    color: var(--active);
+  }
+  .blurControl input {
+    grid-column: 1/-1;
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+  }
+  .designDialog:has(.glassOptions :is([value='solid'], [value='off']):checked) .blurControl {
+    display: none;
+  }
+  #modal.commandBox {
+    width: min(575px, 94vw);
+  }
+  #modal.commandBox .fields {
+    gap: 12px;
+  }
+  .commandField {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding: 0 13px;
+    background: var(--deskCard);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .commandField:focus-within {
+    border-color: var(--active);
+    box-shadow: 0 0 0 3px var(--lit);
+  }
+  #modal.commandBox input[name='query'] {
+    padding: 13px 0;
+    width: 100%;
+    outline: 0;
+    border: none;
+    font-size: 1rem;
+    background: none;
+  }
+  #matches {
+    max-height: 45dvh;
+    overflow: auto;
+    min-height: 60px;
+  }
+  .commandBox .fields p {
+    font-size: 0.825rem;
+  }
+  #matches .row {
+    min-height: 43px;
+  }
+  .glassRoom :is(.chatHead, .chatInput, #chatPopup, .chatDown),
+  #modal {
+    backdrop-filter: var(--glassBlur);
+    -webkit-backdrop-filter: var(--glassBlur);
+  }
+  body[data-glass='frosted'] {
+    --liquidFill: color-mix(in srgb, var(--paper) 73%, transparent);
+    --deskGlow: inset 0 1px var(--edge);
+    --glassBlur: blur(var(--deskBlur)) saturate(105%);
+  }
+  body[data-glass='liquid'] .material {
+    isolation: isolate;
+  }
+  @supports (backdrop-filter: url('#mrdnRefraction')) {
+    body[data-glass='liquid'] :is(main > .deskBar, .desktopDock, .mobileDock) {
+      backdrop-filter: url('#mrdnRefraction') var(--glassBlur);
+    }
+  }
+  body[data-glass='liquid'] .material:before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(112deg, #fff2 0%, transparent 31%, transparent 68%, #fff1 95%);
+    box-shadow: inset 0 0 5px #ffffff59;
+  }
+  .designBtn,
+  .launchSwitch {
+    position: relative;
+  }
+  body:is([data-glass='solid'], [data-glass='off']) {
+    --glassBlur: none;
+    --deskGlow: inset 0 0 transparent;
+    --liquidFill: var(--deskCard);
+    --glass: var(--deskCard);
+    --pane: var(--deskCard);
+    --deskLine: var(--border);
+  }
+  body[data-glass='off'] {
+    --liftDesk: 0 0 transparent;
+    --deskShadow: 0 0 transparent;
+    --rest: 0 0 transparent;
+    --liquidFill: var(--soft);
+  }
+  body[data-glass='off'] .desktopArt,
+  body:is([data-glass='off'], [data-glass='solid']) .bottomMist {
+    display: none;
+  }
+  body:is([data-glass='off'], [data-glass='solid'])
+    :is(
+      .material,
+      #sidebar,
+      .glassRoom .chatHead,
+      .glassRoom .chatInput,
+      #chatPopup,
+      .chatDown,
+      #modal,
+      .xpills,
+      .officeTabs,
+      .inside .tabs,
+      .deskFind
+    ) {
+    background: var(--deskCard);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--border);
+  }
+  body[data-glass='off']
+    :is(
+      .material,
+      #sidebar,
+      .glassRoom .chatHead,
+      .glassRoom .chatInput,
+      #chatPopup,
+      .chatDown,
+      .xpills,
+      .inside .tabs
+    ) {
+    box-shadow: none;
+  }
+  body:is([data-glass='off'], [data-glass='solid']) #modal::backdrop,
+  body:is([data-glass='off'], [data-glass='solid']) .veil {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dockItem:hover,
+  .dockGear:hover {
+    transform: translateY(-10px) scale(1.25);
+    z-index: 4;
+  }
+  .dockItem:has(+ .dockItem:hover),
+  .dockItem:hover + .dockItem {
+    transform: translateY(-3px) scale(1.08);
+  }
+  .dockItem:hover .dockTip {
+    opacity: 1;
+    transition-delay: 0.16s;
+  }
+  .appTile:not(.isFlipped):hover .tileSheet {
+    transform: translateY(-3px);
+  }
+  .cards .appTile:hover .tileFront {
+    box-shadow:
+      0 8px 28px #2832641e,
+      0 1px 4px #342b770d;
+  }
+  .appGlyph,
+  .startFocus {
+    transition: transform 0.24s var(--spring);
+  }
+  .tileOpen:hover .appGlyph,
+  .startFocus:hover {
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .miniPanel,
+  .appTile {
+    animation: deskArrive 0.32s var(--spring);
+  }
+  #modal.sideDialog[open] {
+    animation: drawerIn 0.25s cubic-bezier(0.2, 0.82, 0.3, 1);
+  }
+}
+@keyframes deskArrive {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+}
+@media screen and (max-height: 820px) and (min-width: 761px) {
+  body {
+    --deskEdge: 13px;
+    --dockRoom: 84px;
+  }
+  main > .top.deskBar,
+  .chatPage main > .top.deskBar {
+    padding: 7px 14px;
+    min-height: 56px;
+  }
+  .launchBody {
+    padding-top: 22px;
+  }
+  .welcome {
+    margin-bottom: 17px;
+  }
+  .welcome h1 {
+    font-size: 1.94rem;
+  }
+  .welcome p {
+    margin-top: 5px;
+  }
+  .miniPanel {
+    height: 132px;
+    padding: 13px 19px 16px;
+  }
+  .launchLine {
+    margin: 21px 0 14px;
+  }
+  .launchGrid {
+    gap: 13px;
+  }
+  .appTile {
+    height: 85px;
+  }
+  .desktopDock {
+    bottom: 12px;
+    padding: 9px 13px;
+  }
+  .dockItem,
+  .dockGear {
+    width: 43px;
+    height: 43px;
+  }
+}
+@media screen and (max-width: 1190px) {
+  .deskBar .barGear,
+  .deskBar .history,
+  .deskBar .xclock {
+    display: none;
+  }
+  .launchBody {
+    padding-inline: 30px;
+  }
+  .tileOpen {
+    gap: 11px;
+    padding-left: 13px;
+    padding-right: 18px;
+  }
+  .appGlyph {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+  .launchGrid {
+    gap: 13px;
+  }
+  .tileMore {
+    top: 3px;
+    right: 3px;
+  }
+  .tileLabel > span {
+    font-size: 0.8125rem;
+  }
+}
+@media screen and (min-width: 761px) and (max-width: 1040px) {
+  .launchGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .launchGrid.icons {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .widgets {
+    gap: 12px;
+  }
+  .miniPanel {
+    padding-inline: 16px;
+  }
+  .widgetName {
+    font-size: 0.935rem;
+  }
+  .todayData {
+    gap: 10px;
+  }
+  .todayRing {
+    width: 52px;
+  }
+  .todayData > div > b {
+    font-size: 0.91rem;
+  }
+  .deskBar .teamSwitch,
+  .barSplit,
+  .deskFind kbd {
+    display: none;
+  }
+  .deskBar .deskQuick {
+    font-size: 0;
+    padding: 0;
+    gap: 0;
+    width: 38px;
+    flex: none;
+  }
+  main > .top.deskBar,
+  .chatPage main > .top.deskBar {
+    grid-template-columns: 1fr minmax(134px, 40%) 1fr;
+    gap: 10px;
+  }
+  .launchLine {
+    gap: 10px;
+  }
+  .launchSwitch button {
+    padding-inline: 11px;
+  }
+  .layoutSwitch button {
+    padding: 0;
+  }
+}
+@media screen and (max-width: 760px) {
+  body {
+    --deskEdge: 10px;
+    --dockRoom: calc(84px + env(safe-area-inset-bottom));
+  }
+  #app {
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  main > .top.deskBar {
+    display: flex;
+    gap: 5px;
+    padding: 6px 9px;
+    min-height: 54px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .barLeft,
+  .barRight,
+  .deskBrand {
+    gap: 4px;
+  }
+  .deskBrand {
+    font-size: 1rem;
+  }
+  .deskBrand svg {
+    width: 30px;
+    height: 30px;
+  }
+  .deskQuick,
+  .teamSwitch,
+  .barSplit,
+  .barGear,
+  .deskFind span,
+  .deskFind kbd,
+  .desktopDock {
+    display: none;
+  }
+  .deskBar .deskFind {
+    width: 37px;
+    height: 37px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    justify-content: center;
+    margin-left: auto;
+    padding: 0;
+  }
+  .barRight .av {
+    --size: 32px !important;
+  }
+  .barRight .userBubble {
+    margin-inline: 5px;
+  }
+  .mobileDock {
+    display: flex;
+    justify-content: space-between;
+    gap: 3px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: min(94vw, 465px);
+    padding: 7px 9px;
+    border-radius: 30px;
+    background-color: color-mix(in srgb, var(--bg) 45%, transparent);
+  }
+  .mobileDock button {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+    border-radius: 22px;
+    font-size: 0.75rem;
+    font-weight: 540;
+    color: var(--deskText);
+    height: 48px;
+  }
+  .mobileDock [aria-current] {
+    color: var(--active);
+    background: var(--lens);
+    font-weight: 670;
+  }
+  .mobileDock .mobAdd {
+    width: 45px;
+    height: 45px;
+    flex: none;
+    background: var(--a);
+    color: white;
+    box-shadow:
+      0 3px 11px var(--tint),
+      inset 0 1px 1px #fff9;
+    margin: 0 5px;
+  }
+  .mobileDock .mobAdd:hover {
+    color: white;
+  }
+  .chatPage #app {
+    padding: 0;
+  }
+  .chatPage main > .top.deskBar,
+  .chatPage .bottomMist,
+  .chatPage:has(.glassRoom:not(.listOpen)) .mobileDock {
+    display: none;
+  }
+  .chatPage:not(:has(.glassRoom.listOpen)) #app > main {
+    padding-bottom: 0;
+  }
+  body.chatPage #app > main > .glassRoom {
+    border: 0;
+    border-radius: 0;
+  }
+  .chatPage .chatIndexTitle {
+    display: flex;
+    margin-top: env(safe-area-inset-top);
+  }
+  .chatPage .chatListTitle {
+    margin-top: 0;
+  }
+  body:not([data-module='tools']) .deskBar {
+    margin-bottom: 10px;
+  }
+  #app > main > :is(.view, .editor):not(.launcher) {
+    border-radius: 20px;
+  }
+  .launchBody {
+    padding: 24px 15px calc(var(--dockRoom) + 18px);
+  }
+  .welcome h1 {
+    font-size: clamp(1.42rem, 6vw, 1.9rem);
+  }
+  .welcome p {
+    font-size: 0.86rem;
+    margin-top: 6px;
+  }
+  .welcome {
+    margin-bottom: 19px;
+    gap: 8px;
+  }
+  .designBtn {
+    padding: 0;
+    gap: 0;
+    width: 41px;
+    font-size: 0;
+    flex: none;
+  }
+  .widgets,
+  .widgets:has(> :nth-child(2):last-child),
+  .widgets:has(> :only-child) {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 15px;
+    scrollbar-width: none;
+    margin: -6px -15px -11px;
+    padding: 6px 15px 12px;
+  }
+  .miniPanel {
+    flex: 1 0 min(79vw, 316px);
+    scroll-snap-align: start;
+    height: 136px;
+    padding: 14px 18px 17px;
+    border-radius: 21px 13px 21px 21px;
+  }
+  .miniPanel:only-child {
+    max-width: 405px;
+  }
+  .todayData {
+    gap: 12px;
+  }
+  .todayRing {
+    width: 56px;
+  }
+  .todayData > div > b {
+    font-size: 0.97rem;
+  }
+  .todayData > div > button {
+    font-size: 0.845rem;
+  }
+  .countTime,
+  .weatherPanel strong {
+    font-size: 2.1rem;
+  }
+  .launchLine {
+    margin: 21px 0 13px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .launchLine h2 {
+    font-size: 1.2rem;
+  }
+  .launchSwitch:not(.layoutSwitch) {
+    order: 3;
+    flex-basis: 100%;
+    height: 41px;
+  }
+  .launchSwitch:not(.layoutSwitch) button {
+    flex: 1;
+  }
+  .launchGroup {
+    gap: 7px;
+  }
+  .categorySelect {
+    padding: 0;
+    height: 37px;
+    width: 37px;
+    justify-content: center;
+  }
+  .categorySelect svg:last-child {
+    display: none;
+  }
+  .categorySelect select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .categorySelect:has(option:not([value='']):checked) {
+    color: white;
+    background: var(--a);
+  }
+  .categorySelect:focus-within {
+    outline: 2px solid var(--active);
+  }
+  .layoutSwitch {
+    height: 37px;
+  }
+  .layoutSwitch button {
+    width: 33px;
+    height: 29px;
+  }
+  .launchGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .appTile,
+  .icons .appTile {
+    height: 132px;
+    border-radius: 19px 12px 19px 19px;
+  }
+  .tileOpen {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+  }
+  .appGlyph {
+    height: 42px;
+    width: 42px;
+    border-radius: 13px;
+  }
+  .appGlyph svg {
+    width: 23px;
+    height: 23px;
+  }
+  .tileLabel {
+    gap: 2px;
+  }
+  .tileLabel strong {
+    font-size: 1rem;
+  }
+  .tileLabel > span {
+    font-size: 0.81rem;
+  }
+  .tileMore {
+    width: 40px;
+    height: 39px;
+    top: 2px;
+    right: 2px;
+  }
+  .tileStar {
+    top: 40px;
+    right: 13px;
+    bottom: auto;
+  }
+  .tileBack .deskBtn {
+    width: 34px;
+    height: 34px;
+  }
+  .tileBack {
+    gap: 4px;
+    padding: 6px 9px 9px;
+  }
+  .flipControls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  .flipTitle {
+    padding-left: 2px;
+  }
+  .miniDetails {
+    width: 100%;
+    height: 31px;
+  }
+  .launchGrid.icons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .icons .tileMore {
+    right: 1px;
+  }
+  .icons .appGlyph {
+    width: 58px;
+    height: 58px;
+  }
+  .icons .appTile {
+    height: 114px;
+  }
+  .icons .tileLabel strong {
+    font-size: 0.83rem;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+  .icons .tileCount {
+    display: none;
+  }
+  .icons .isFlipped {
+    grid-column: span 2;
+    height: 138px;
+  }
+  .icons .isFlipped .tileBack {
+    padding-inline: 12px;
+  }
+  body #modal.sideDialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100vw;
+    height: auto;
+    max-height: 93dvh;
+    border-radius: 26px 26px 0 0;
+  }
+  #modal.sideDialog #form {
+    height: auto;
+    max-height: 92dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .glassOptions label {
+    font-size: 0.81rem;
+  }
+  #app .inside {
+    padding-inline: 12px;
+  }
+  body .editor .edhead {
+    gap: 1px;
+    padding: 6px;
+  }
+  .todayPanel .miniHead .deskBtn,
+  .focusPanel .miniHead .deskBtn {
+    width: 35px;
+    height: 35px;
+  }
+  .toneOptions {
+    gap: 11px;
+  }
+}
+@media screen and (max-width: 380px) {
+  .bucket .xtask {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 36px 36px;
+    column-gap: 2px;
+    row-gap: 2px;
+    align-items: center;
+    padding: 7px 0;
+  }
+  .bucket .xtask > span:first-child {
+    display: none;
+  }
+  .bucket .xtask .xinfo {
+    grid-column: 2/-1;
+    grid-row: 1;
+    text-align: left;
+    padding-block: 4px;
+  }
+  .bucket .xtask .iconbtn {
+    width: 36px;
+    height: 36px;
+  }
+  .bucket .xtask .iconbtn:nth-last-child(2) {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .bucket .xtask .iconbtn:last-child {
+    grid-column: 4;
+    grid-row: 2;
+  }
+  .bucket .xtask .iconbtn[data-a='xDone'] {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .tileLabel > span {
+    font-size: 0.79rem;
+  }
+  .cards .tileOpen {
+    padding: 10px;
+  }
+  .tileLabel strong {
+    font-size: 0.94rem;
+  }
+  .flipControls {
+    gap: 4px;
+  }
+  .todayRing {
+    width: 49px;
+  }
+  .miniPanel {
+    padding-inline: 12px;
+  }
+  .glassOptions label {
+    font-size: 0.78rem;
+  }
+  .launchSwitch button {
+    padding-inline: 8px;
+  }
+  .mobileDock button {
+    font-size: 0.75rem;
+  }
+  .mobileDock {
+    padding-inline: 5px;
+  }
+  .userBubble {
+    flex: none;
+  }
+  .editor .edhead .iconbtn {
+    width: 28px;
+  }
+  .icons .tileLabel strong {
+    padding-inline: 6px;
+  }
+  .cards .appTile {
+    height: 140px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dockItem:hover,
+  .dockGear:hover,
+  .desktopDock .dockItem,
+  .appTile:not(.isFlipped):hover .tileSheet,
+  .tileOpen:hover .appGlyph,
+  .startFocus:hover {
+    transform: none !important;
+  }
+}
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  body .material,
+  body .top.deskBar,
+  body #sidebar,
+  body #modal.sideDialog,
+  body .glassRoom > #chatPopup {
+    background: var(--deskCard);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active), (prefers-contrast: more) {
+  .desktopArt,
+  .bottomMist,
+  .material:before {
+    display: none;
+  }
+  body .material,
+  body .top.deskBar,
+  body #sidebar,
+  body #modal,
+  body #chatPopup,
+  body .chatInput,
+  body .chatHead {
+    background: var(--deskCard) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--border);
+  }
+}
+
+/* Product extensions follow the existing MRDN card and material language. */
+.sphereSuite { margin-top: 24px; }
+.sphereSuiteGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px; }
+.sphereSuiteCard { color:inherit; text-decoration:none; display:flex; align-items:center; gap:12px; padding:16px; border:1px solid var(--line, #d3d3df); background:var(--panel, var(--surface, transparent)); border-radius:18px; transition:transform .18s ease; }
+.sphereSuiteCard:hover { transform:translateY(-2px); }
+.sphereSuiteCard:focus-visible,.sphereExternal:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.sphereSuiteCard strong,.sphereSuiteCard small { display:block; }
+.sphereSuiteCard small,.sphereSuiteNote { opacity:.75; font-size:12px; margin-top:4px; }
+.sphereSuiteCard > span:last-child { margin-left:auto; }
+.sphereExternal { text-decoration:none; padding:8px 12px; font-size:12px; }
+@media(prefers-reduced-motion:reduce){.sphereSuiteCard{transition:none}.sphereSuiteCard:hover{transform:none}}
+@media screen {
+  body[data-module='tools'] #app > main { padding-bottom:var(--dockRoom) }
+  .view.launcher { scroll-padding-bottom:16px }
+  .launcher .launchBody { padding-bottom:20px }
+}
+@media screen {
+  #app>main {min-width:0;min-height:0;}
+  #app>main>:is(.view,.editor,.glassRoom){min-width:0;min-height:0;max-width:100%}
+  #app>main :is(div,section):has(>table){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;}
+  #app>main :is(input,select,textarea){max-width:100%}
+}
+@media screen and (max-width:760px){
+  #app>main .line:not(.nowrap){flex-wrap:wrap;min-width:0;}
+  #app>main .line>select{min-width:0;max-width:100%}
+  #app>main .docrow{min-width:0;overflow-wrap:anywhere;}
+  #app>main .tabs{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;}
+}

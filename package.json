@@ -1,0 +1,12 @@
+{
+  "name": "mrdn-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node static.mjs dist 3001",
+    "setup": "npm ci --prefix apps/workspaces",
+    "build": "node build.mjs",
+    "lint": "npm run lint --prefix apps/workspaces",
+    "test": "npm run test --prefix apps/workspaces -- --mode mrdn && npm test --prefix apps/mrdn"
+  }
+}

@@ -1,0 +1,10 @@
+Sphere 0.5.1 · Uji langsung 2026-12-20 WIB · v24.24.0
+LIVE-01 | Wikipedia · cari | Lulus | 8 hasil termasuk Kopi
+LIVE-02 | Wikipedia · buka dan simpan | Lulus | 596198 karakter mentah, 249612 tersimpan pada profil uji sementara
+LIVE-03 | Wikimedia · gambar artikel | Lulus | thumb.wikimedia.org · image/jpeg · 15651 byte
+LIVE-04 | Wikipedia · pilihan harian | Lulus | 18 judul, tanggal daftar pertama 2026-12-18
+LIVE-05 | Wikipedia · acak | Lulus | Judul diterima
+LIVE-06 | Open-Meteo · cari kota | Lulus | 8 hasil, kota uji di Indonesia
+LIVE-07 | Open-Meteo · prakiraan dan pemetaan | Lulus | 168 poin per jam, 24 ditampilkan, 7 hari · Asia/Jakarta
+LIVE-08 | MDN · video HTTPS dan pembacaan sebagian | Lulus | HTTP 206 · 4096 byte awal · MP4 · CORS
+8 dari 8 pemeriksaan lulus

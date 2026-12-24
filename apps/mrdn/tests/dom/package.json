@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "fake-indexeddb": "6.0.1",
+    "ical.js": "2.2.1",
+    "jsdom": "26.1.0",
+    "web-audio-engine": "0.13.4"
+  }
+}

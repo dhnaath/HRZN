@@ -1,0 +1,28 @@
+/* Native Meridian adapter for the shipped standalone / offline HTML. */
+@media screen {
+  :root[data-sphere-product="mrdn"] body {
+    font-family: var(--sf-font);
+    --deskCard: hsl(var(--sf-card-hsl));
+    --deskShadow: var(--sf-card-shadow);
+    --deskLine: var(--sf-glass-edge);
+    --deskGlow: var(--sf-glass-rim);
+    --liftDesk: var(--sf-glass-shadow);
+    --spring: var(--sf-spring);
+    --sf-focus: var(--active);
+  }
+  body:not([data-glass="off"],[data-glass="solid"]) {
+    --glassBlur: blur(var(--deskBlur, var(--sf-glass-blur))) saturate(var(--sf-glass-saturation));
+  }
+  body[data-glass="frosted"] { --glassBlur: blur(var(--deskBlur, var(--sf-frosted-blur))) saturate(115%); }
+  body[data-glass="off"] { --deskShadow: none; --liftDesk: none; --deskGlow: none; --deskLine: var(--border); }
+  .appTile { border-radius: var(--sf-card-radius) var(--sf-card-corner) var(--sf-card-radius) var(--sf-card-radius); }
+  .miniPanel { border-radius: var(--sf-panel-radius) var(--sf-card-corner) var(--sf-panel-radius) var(--sf-panel-radius); }
+  .desktopDock,.mobileDock { border-radius: var(--sf-dock-radius); }
+  .sphereSuiteCard { background: var(--deskCard); border-color: var(--border); box-shadow: var(--sf-card-shadow); border-radius: var(--sf-panel-radius); }
+  .sphereSuiteCard:hover { box-shadow: var(--sf-card-hover); }
+  body[data-glass="off"] .sphereSuiteCard { box-shadow: none; }
+}
+@media (pointer: coarse) {
+  .tileMore { min-width: var(--sf-touch); min-height: var(--sf-touch); }
+  .mobileDock button { min-height: var(--sf-touch); }
+}

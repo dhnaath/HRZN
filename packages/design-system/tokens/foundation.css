@@ -1,0 +1,62 @@
+/* Sphere 360° shared, framework-independent foundation.
+   Runtime adapters retain their own feature markup and existing user settings. */
+:root[data-sphere-product] {
+  --sf-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-canvas-hsl: 220 25% 97%;
+  --sf-card-hsl: 0 0% 100%;
+  --sf-ink-hsl: 222 34% 15%;
+  --sf-border-hsl: 218 20% 88%;
+  --sf-muted-hsl: 216 16% 42%;
+  --sf-card-radius: 28px;
+  --sf-card-corner: 11px;
+  --sf-panel-radius: 24px;
+  --sf-dock-radius: 28px;
+  --sf-pill-radius: 9999px;
+  --sf-control-radius: 12px;
+  --sf-touch: 44px;
+  --sf-space: 4px;
+  --sf-fast: 150ms;
+  --sf-medium: 240ms;
+  --sf-spring: cubic-bezier(.22,.82,.22,1.1);
+  --sf-ease: cubic-bezier(.2,.8,.2,1);
+  --sf-glass-blur: 20px;
+  --sf-frosted-blur: 24px;
+  --sf-glass-saturation: 150%;
+  --sf-glass-tint: .66;
+  --sf-glass-edge: #ffffffa6;
+  --sf-glass-rim: inset 0 1px 0 #ffffffc9, inset 0 -1px 0 #ffffff29;
+  --sf-card-shadow: 0 2px 4px #14213d0b, 0 8px 24px #14213d0b;
+  --sf-card-hover: 0 4px 8px #14213d13, 0 12px 32px #14213d18;
+  --sf-glass-shadow: 0 5px 22px #14213d1a, 0 1px 4px #14213d0c;
+}
+:root[data-sphere-product="hrzn"] {
+  --sf-canvas-hsl: 215 24% 97%;
+  --sf-card-shadow: 0 1px 3px #14213d0a, 0 6px 18px #14213d0b;
+  --sf-medium: 210ms;
+  --sf-glass-blur: 18px;
+  --sf-accent-default: #475569;
+}
+:root[data-sphere-product="mrdn"] {
+  --sf-canvas-hsl: 240 33% 97%;
+  --sf-card-shadow: 0 2px 4px #23346209, 0 9px 26px #26346412;
+  --sf-medium: 270ms;
+  --sf-glass-blur: 24px;
+  --sf-accent-default: #6754e8;
+}
+:root[data-sphere-product].dark,
+:root[data-sphere-product] body[data-theme="dark"] {
+  --sf-canvas-hsl: 222 24% 11%;
+  --sf-card-hsl: 222 20% 15%;
+  --sf-ink-hsl: 218 25% 96%;
+  --sf-border-hsl: 220 17% 28%;
+  --sf-muted-hsl: 219 16% 72%;
+  --sf-glass-tint: .73;
+  --sf-glass-edge: #ffffff25;
+  --sf-glass-rim: inset 0 1px 0 #ffffff2b, inset 0 -1px 0 #ffffff0b;
+  --sf-card-shadow: 0 2px 6px #0003, 0 8px 26px #0003;
+  --sf-card-hover: 0 5px 14px #0005, 0 14px 36px #0004;
+  --sf-glass-shadow: 0 5px 24px #0005, 0 1px 4px #0004;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-sphere-product] { --sf-fast: 1ms; --sf-medium: 1ms; --sf-spring: linear; }
+}

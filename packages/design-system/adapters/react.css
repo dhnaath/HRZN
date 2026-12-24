@@ -1,0 +1,85 @@
+/* CSS adapter for both React product builds — preserve gradient/custom icon backs. */
+:root[data-sphere-product] {
+  --background: var(--sf-canvas-hsl);
+  --card: var(--sf-card-hsl);
+  --popover: var(--sf-card-hsl);
+  --foreground: var(--sf-ink-hsl);
+  --card-foreground: var(--sf-ink-hsl);
+  --popover-foreground: var(--sf-ink-hsl);
+  --border: var(--sf-border-hsl);
+  --muted-foreground: var(--sf-muted-hsl);
+  --radius: var(--sf-control-radius);
+  --sf-focus: hsl(var(--ring));
+  color-scheme: light;
+}
+:root[data-sphere-product].dark { color-scheme: dark; }
+:root[data-sphere-product] body { font-family: var(--sf-font); }
+:root[data-sphere-product] [data-sphere-surface="card"] {
+  background-color: hsl(var(--card));
+  border-color: hsl(var(--border));
+}
+:root[data-sphere-product] .liquid-glass-dock { border-radius: var(--sf-dock-radius); }
+:root[data-sphere-product] :is(.liquid-glass-header-pill,.liquid-glass-pill) { border-radius: var(--sf-pill-radius); }
+:root[data-sphere-product][data-liquid-glass="liquid"] :is(.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill) {
+  background-color: hsl(var(--card) / var(--sf-glass-tint));
+  border-color: var(--sf-glass-edge);
+  box-shadow: var(--sf-glass-rim), var(--sf-glass-shadow);
+}
+:root[data-sphere-product][data-liquid-glass="liquid"] :is(.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill)::after {
+  backdrop-filter: blur(var(--sf-glass-blur)) saturate(var(--sf-glass-saturation)) !important;
+  -webkit-backdrop-filter: blur(var(--sf-glass-blur)) saturate(var(--sf-glass-saturation)) !important;
+}
+:root[data-sphere-product][data-liquid-glass="frosted"] :is(.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill)::after {
+  backdrop-filter: blur(var(--sf-frosted-blur)) saturate(115%) !important;
+  -webkit-backdrop-filter: blur(var(--sf-frosted-blur)) saturate(115%) !important;
+  filter: none !important;
+}
+:root[data-sphere-product]:is([data-liquid-glass="solid"],[data-liquid-glass="off"]) :is(.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill) {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+:root[data-sphere-product][data-liquid-glass="off"] :is(.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill) { box-shadow: none !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-sphere-product] :is(.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill) { background: hsl(var(--card)) !important; }
+}
+/* Touch affordances on the main navigation without changing dense work tables. */
+@media (pointer: coarse) {
+  [data-mobile-header="true"] button[aria-label],
+  [data-mobile-dock-shell="true"] button[aria-label] { min-width: var(--sf-touch); min-height: var(--sf-touch); }
+}
+/* Mobile docks are real material surfaces too, using the same preference. */
+:root[data-sphere-product] :is(.mobile-dock-bar,.mobile-dock-more) {
+  border-radius: var(--sf-panel-radius);
+}
+:root[data-sphere-product][data-liquid-glass="liquid"] :is(.mobile-dock-bar,.mobile-dock-more) {
+  background: hsl(var(--card) / .88);
+  border-color: var(--sf-glass-edge);
+  backdrop-filter: blur(var(--sf-glass-blur)) saturate(var(--sf-glass-saturation));
+  -webkit-backdrop-filter: blur(var(--sf-glass-blur)) saturate(var(--sf-glass-saturation));
+  box-shadow: var(--sf-glass-rim), var(--sf-glass-shadow);
+}
+:root[data-sphere-product][data-liquid-glass="frosted"] :is(.mobile-dock-bar,.mobile-dock-more) {
+  background: hsl(var(--card) / .92);
+  backdrop-filter: blur(var(--sf-frosted-blur)) saturate(115%);
+  -webkit-backdrop-filter: blur(var(--sf-frosted-blur)) saturate(115%);
+}
+:root[data-sphere-product]:is([data-liquid-glass="solid"],[data-liquid-glass="off"]) :is(.mobile-dock-bar,.mobile-dock-more) {
+  background: hsl(var(--card)); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+:root[data-sphere-product][data-liquid-glass="off"] :is(.mobile-dock-bar,.mobile-dock-more) { box-shadow: none; }
+@media (max-width: 767px) {
+  :root[data-sphere-product] .mobile-dock-item-label { font-size: 10px; line-height: 1.2; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root[data-sphere-product] :is(.mobile-dock-bar,.mobile-dock-more,.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill) {
+    background: hsl(var(--card)) !important;
+    border-color: hsl(var(--border)) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  :root[data-sphere-product] :is(.liquid-glass-dock,.liquid-glass-header-pill,.liquid-glass-pill)::after {
+    display: none !important;
+  }
+}

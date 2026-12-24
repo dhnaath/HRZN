@@ -1,0 +1,17 @@
+{
+  "name": "mrdn-studio",
+  "version": "0.8.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node server.mjs",
+    "test:device": "node scripts/check-device.mjs",
+    "test:live": "node tests/live.mjs --live"
+  }
+}
