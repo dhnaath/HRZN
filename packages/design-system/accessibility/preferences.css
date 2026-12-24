@@ -1,0 +1,14 @@
+/* Do not remove visual focus or replace the existing keyboard navigation. */
+:root[data-sphere-product] :is(button, a, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--sf-focus, var(--sf-accent-default)) !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-sphere-product] :is([data-sphere-surface], .liquid-glass-dock, .liquid-glass-header-pill, .tileSheet, .dockItem) {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+@media print {
+  [data-sphere-surface="card"] { box-shadow: none; }
+}

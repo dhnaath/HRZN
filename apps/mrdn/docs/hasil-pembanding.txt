@@ -1,0 +1,22 @@
+✔ BASE-01 Mattermost, reaksi, pencarian dan DM (222.345988ms)
+✔ BASE-02 Zulip, topik awal, ubah semua, baca, resolusi, reaksi (6.410627ms)
+✔ BASE-03 WPS, 19 kombinasi ekspresi dan 5 format per hasil (10.292675ms)
+✔ BASE-04 TickTick tanggal dan token (16.667102ms)
+✔ BASE-05 Valot durasi dan awal minggu (3.21862ms)
+✔ BASE-06 Iotas judul, centang dan penekanan (4.550504ms)
+✔ BASE-07 WPS Web SUMIF dan statistik (9.86036ms)
+✔ BASE-08 Papers pencarian dengan kapitalisasi (2.806189ms)
+✔ BASE-09 Loupe rasio dan ukuran (3.554399ms)
+✔ BASE-10 Showtime subtitel (2.857577ms)
+✔ BASE-11 Wike batas tipografi (1.983506ms)
+✔ BASE-12 Weather unit dan kondisi (2.910037ms)
+✔ BASE-13 Mattermost alternatif, slug, sebutan, bisu, pencarian dan urutan utas (12.697348ms)
+✔ BASE-14 Satu 0.1, token dua bahasa, pengelompokan, waktu dan urungkan (17.677418ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.41663

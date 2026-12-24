@@ -1,0 +1,935 @@
+/* Meridian · Liquid Glass
+   Keep the palette on body. Dialogs and transient controls live outside #app.
+   Only elevated surfaces need a blur pass. Lists use a single tinted sheet. */
+body {
+  --paper: var(--bg);
+  --ink: var(--text);
+  --muted: var(--sub);
+  --line: var(--border);
+  --soft: var(--wash);
+  --accent: var(--active);
+  --tick: var(--active);
+  --bubble: var(--a);
+  --pick: var(--lite);
+  --recv: #fffffff2;
+  --hoverCard: color-mix(in srgb, var(--a) 7%, var(--bg));
+  --sky: #f6f6fc;
+  --lilac: color-mix(in srgb, var(--a) 21%, transparent);
+  --water: #b5e5f686;
+  --pane: #ffffff99;
+  --lens: #ffffff85;
+  --edge: #ffffffe3;
+  --rim: inset 0 1px 0 #fffd, inset 1px 0 1px #fffa, inset 0 -1px 2px #ffffff4d;
+  --lift: 0 18px 48px #302c6b24, 0 4px 12px #302c6b0a;
+  --rest: 0 5px 18px #302c6b09, 0 1px 3px #302c6b08;
+  --shadow: #312b660d;
+  --tint: color-mix(in srgb, var(--a) 11%, transparent);
+  --glass: linear-gradient(130deg, var(--lens), transparent 76%), var(--pane);
+  --veil: #29234b35;
+  --frost: blur(23px) saturate(132%);
+  --atmosphere:
+    radial-gradient(ellipse 78% 58% at 105% 105%, var(--lilac), transparent 94%),
+    radial-gradient(ellipse 65% 64% at -10% 61%, var(--water), transparent 90%),
+    radial-gradient(ellipse 75% 64% at 80% -24%, var(--lilac), transparent), var(--sky);
+}
+@media screen {
+  body {
+    --border: #52548524;
+    --text: #1d2037;
+    --body: #30334c;
+    --sub: #60647c;
+    --hint: #656b82;
+    --wash: #f1f1f9;
+    --lite: color-mix(in srgb, var(--a) 13%, var(--bg));
+    --a: #6956dd;
+    --active: #5844c2;
+    background: var(--atmosphere);
+    -webkit-font-smoothing: antialiased;
+    accent-color: var(--a);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body[data-theme='dark'] {
+    --border: #e3dfff26;
+    --bg: #191928;
+    --text: #f4f3ff;
+    --sub: #b9bbd5;
+    --wash: #272839;
+    --a: #6a54dc;
+    --active: #cbbfff;
+    --lite: color-mix(in srgb, var(--a) 31%, var(--bg));
+    --hoverCard: #302e46;
+    --recv: #2a2c41f2;
+    --pane: color-mix(in srgb, var(--bg) 64%, #66659760);
+    --edge: #ffffff20;
+    --lens: #e3ddff12;
+    --sky: color-mix(in srgb, var(--bg) 85%, #03051a);
+    --lilac: color-mix(in srgb, var(--a) 24%, transparent);
+    --water: #24516466;
+    --lift: 0 16px 48px #04021155;
+    --rest: 0 5px 18px #0404111f, 0 1px 3px #04041114;
+    --rim: inset 0 1px 1px #ffffff1a;
+    --shadow: #07031d36;
+    --veil: #07051f6b;
+  }
+
+  /* The two edges of the workspace share the same light as the message pane. */
+  .daily,
+  .personal,
+  .sign,
+  .canvas,
+  .deck {
+    background: transparent;
+  }
+  :is(#sidebar, main > .top, .sign > div, .dayAdd, .glassRoom .details, .actions, #notice, #modal) {
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+  }
+  #sidebar {
+    --railBase: var(--rail, var(--paper));
+    --railInk: var(--railText, var(--ink));
+    --sfg: var(--railText, var(--body));
+    --sg: var(--railText, var(--muted));
+    --wash: color-mix(in srgb, var(--railInk) 6%, transparent);
+    --bg: var(--railBase);
+    --hint: var(--sg);
+    color: var(--sfg);
+    background:
+      linear-gradient(154deg, color-mix(in srgb, var(--railBase) 48%, transparent), transparent 32%),
+      color-mix(in srgb, var(--railBase) 68%, transparent);
+    border-right: 1px solid var(--edge);
+    box-shadow:
+      3px 0 24px var(--shadow),
+      var(--rim);
+  }
+  #sidebar :is(.logo, button:hover),
+  #sidebar .workspace,
+  #sidebar .profile > button:first-child {
+    color: var(--railInk) !important;
+  }
+  :is(.logo, .sign) ellipse:first-child {
+    stroke: #9781ff;
+  }
+  :is(.logo, .sign) ellipse:nth-child(2) {
+    stroke: #ae9aff;
+  }
+  :is(.logo, .sign) ellipse:last-child {
+    stroke: #735ee9;
+  }
+  #sidebar .workspace {
+    border: 1px solid color-mix(in srgb, var(--railInk) 10%, transparent);
+    background: color-mix(in srgb, var(--railBase) 70%, transparent);
+    border-radius: 17px;
+    box-shadow: var(--rest);
+  }
+  .sbox {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--a) 65%, white), var(--a) 78%);
+    border-radius: 10px;
+    box-shadow:
+      inset 0 1px 1px #ffffff94,
+      0 3px 7px var(--tint);
+  }
+  #sidebar .row {
+    border-radius: 14px;
+    font-weight: 510;
+  }
+  #sidebar .row > .icon {
+    color: var(--sg);
+  }
+  #sidebar .row.selected,
+  #sidebar .row.selected:hover {
+    color: white !important;
+    background: linear-gradient(125deg, #ffffff0a, transparent 80%), var(--a);
+    box-shadow:
+      inset 0 1px 1px #ffffff66,
+      0 4px 11px var(--lilac);
+    font-weight: 620;
+  }
+  #sidebar .selected > .icon {
+    color: inherit;
+  }
+  #sidebar .selected .badge {
+    background: white;
+    color: var(--a);
+  }
+  #sidebar .profile {
+    border-top-color: color-mix(in srgb, var(--railInk) 9%, transparent);
+    background: color-mix(in srgb, var(--railBase) 48%, transparent);
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  #sidebar .workspace:hover,
+  #sidebar .row:not(.selected):hover {
+    background: var(--wash);
+  }
+  .navopen .veil,
+  .chatPage.navopen .veil,
+  #modal::backdrop {
+    background: var(--veil);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+  .navopen #sidebar {
+    background: color-mix(in srgb, var(--railBase) 85%, transparent);
+    border-radius: 0 25px 25px 0;
+    box-shadow: var(--lift), var(--rim);
+    overflow: hidden;
+  }
+  main > .top {
+    background: var(--glass);
+    border-color: var(--edge);
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+  .history,
+  .searchbar,
+  .top .bell,
+  .top .menu {
+    border-radius: 30px;
+    background: var(--lens);
+    border: 1px solid var(--border);
+  }
+  .history {
+    padding: 3px;
+  }
+  .history .iconbtn {
+    width: 30px;
+    height: 30px;
+  }
+  .searchbar {
+    padding-inline: 14px 8px;
+  }
+  .searchbar kbd {
+    border-radius: 20px;
+    padding: 3px 8px;
+  }
+  .top .bell,
+  .top .menu {
+    width: 38px;
+    height: 38px;
+  }
+  .top :is(.bell, .menu, .searchbar):hover {
+    background: var(--hoverCard);
+  }
+  .sign > div,
+  #modal {
+    background:
+      linear-gradient(125deg, var(--lens), transparent 65%), color-mix(in srgb, var(--paper) 75%, transparent);
+    box-shadow: var(--lift), var(--rim);
+    border: 1px solid var(--edge);
+    border-radius: 28px;
+  }
+  .sign > div > svg {
+    margin-bottom: 14px;
+    width: 48px;
+    height: 48px;
+  }
+  .sign > div > small {
+    display: block;
+    margin: 4px 0 20px;
+  }
+  #modal .paneltitle {
+    border-color: var(--border);
+  }
+  #modal :is(.paneltitle .iconbtn, .emoji button) {
+    background-color: var(--lens);
+    border-radius: 50%;
+  }
+  #modal :is(.paneltitle .iconbtn, .emoji button):hover {
+    background-color: var(--lite);
+  }
+  #modal footer {
+    background: var(--lens);
+  }
+  #notice {
+    max-width: min(90vw, 570px);
+    width: max-content;
+    background: #1b1937e8;
+    border-radius: 20px;
+    border: 1px solid #ffffff35;
+    box-shadow:
+      var(--lift),
+      inset 0 1px #ffffff22;
+    bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+
+@media screen {
+  /* Shared controls, including those embedded inside the modal. */
+  .iconbtn,
+  .row,
+  .fileline,
+  .xline .bare,
+  .toolbar .bare,
+  .xcal button,
+  .xweek button,
+  .fileIcon,
+  .threadbrief,
+  .progress {
+    border-radius: 13px;
+  }
+  :is(.primary, .outline, .dayAdd .primary, .xclock, .badge, .mentions, .teamcode) {
+    border-radius: 999px;
+  }
+  .primary,
+  .dayAdd .primary {
+    background: linear-gradient(167deg, #ffffff0d, transparent 68%), var(--a);
+    box-shadow:
+      0 4px 12px var(--lilac),
+      inset 0 1px 1px #ffffff65,
+      inset 0 -1px 1px #24105220;
+    font-weight: 610;
+  }
+  .outline,
+  .dayTools .outline,
+  .titleline > .textbtn {
+    background: var(--pane);
+    border: 1px solid var(--border);
+    box-shadow:
+      var(--rim),
+      0 2px 4px var(--shadow);
+  }
+  .titleline > .textbtn {
+    border-radius: 32px;
+    padding: 8px 14px;
+    font-weight: 580;
+  }
+  .dayTools .outline:hover,
+  .outline:hover,
+  .titleline > .textbtn:hover {
+    color: var(--active);
+    border-color: var(--lilac);
+    background: var(--paper);
+  }
+  .fields > .row > .icon:first-child,
+  .sign .row > .icon:first-child {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+    background: var(--tint);
+    color: var(--active);
+    border-radius: 50%;
+  }
+  .fields > .row:has(> .icon:first-child) {
+    padding: 6px 8px;
+  }
+  .fields,
+  .view,
+  .inside {
+    min-width: 0;
+  }
+  .fields :is(input, select, textarea):not([type='checkbox'], [type='radio'], [type='color'], [type='range']),
+  .inside :is(input, select, textarea):not([type='checkbox'], [type='radio'], [type='color'], [type='range']),
+  .toolbar select,
+  .edhead #edname {
+    border-radius: 14px;
+    background-color: var(--pane);
+    border-color: var(--border);
+  }
+  .inside .xline input:focus,
+  #modal .fields textarea:focus,
+  .formula input:focus,
+  .editor #edname:focus {
+    background-color: var(--paper);
+  }
+  .inside :is(input, textarea)::placeholder,
+  .dayAdd input::placeholder {
+    text-overflow: ellipsis;
+  }
+  .xline select,
+  .toolbar select {
+    appearance: auto;
+    background-image: none;
+    padding-right: 8px;
+  }
+  select option {
+    color: var(--ink);
+    background: var(--paper);
+  }
+  :is(button, [tabindex], input, select, textarea, summary, [contenteditable]):focus-visible {
+    outline: 2px solid var(--active);
+    outline-offset: 2px;
+  }
+  :is(.xpills, .tabs, .officeTabs, #sidebar nav) button:focus-visible {
+    outline-offset: -2px;
+  }
+  #sidebar button:focus-visible {
+    outline-color: var(--railInk);
+  }
+  #sidebar .selected:focus-visible {
+    outline-color: white;
+  }
+
+  /* Segmented navigation stays horizontally scrollable at narrow widths. */
+  .inside > .tabs,
+  .xpills,
+  .xline > .xpills,
+  .officeTabs:not(:empty) {
+    width: fit-content;
+    max-width: 100%;
+    gap: 3px;
+    padding: 4px;
+    border: 1px solid var(--edge);
+    border-radius: 24px;
+    background: var(--pane);
+    box-shadow: var(--rest), var(--rim);
+    scrollbar-width: none;
+  }
+  .inside > .tabs,
+  .inside > .officeTabs:not(:empty) {
+    margin-bottom: 16px;
+  }
+  .inside > .tabs button,
+  .xpills button,
+  .officeTabs button {
+    flex: none;
+    height: auto;
+    min-height: 34px;
+    white-space: nowrap;
+    padding: 7px 14px;
+    border-radius: 20px;
+    color: var(--muted);
+  }
+  .inside > .tabs .current::after {
+    display: none;
+  }
+  .inside > .tabs button:hover,
+  .xpills .bare:hover,
+  .officeTabs button:hover {
+    color: var(--active);
+    background: var(--tint);
+  }
+  .inside > .tabs .current,
+  .xpills .xactive,
+  .officeTabs .xactive {
+    color: var(--active);
+    background: var(--lite);
+    box-shadow:
+      inset 0 0 0 1px var(--tint),
+      var(--rim);
+    font-weight: 640;
+  }
+
+  /* Home, team lists, notebook, project boards and local tools. */
+  .dayBlock,
+  .dayAdd,
+  .taskStrip,
+  .dayRun,
+  .timeGroup,
+  .moduleItem,
+  .inside > .results,
+  .docmenu button,
+  .xtools button,
+  .xbox:not(.readbox),
+  .xboard > div,
+  .bucket,
+  .xfocus,
+  .xdrop,
+  .xhours > div,
+  .inside > .empty {
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    box-shadow: var(--rest), var(--rim);
+    border-radius: 22px;
+  }
+  .inside > .results,
+  .bucket {
+    padding: 3px clamp(10px, 1.5vw, 20px);
+    overflow-wrap: anywhere;
+  }
+  .inside > .results > :last-child,
+  .inside > .results details > .message:last-child,
+  .bucket .xtask:last-child {
+    border-bottom: none;
+  }
+  .inside > .results > details + details {
+    border-top: 1px solid var(--border);
+  }
+  .inside > .results .message:hover,
+  .xtask:hover {
+    border-radius: 14px;
+    background: var(--tint);
+  }
+  .inside > .results .threadbrief {
+    background: var(--lens);
+    border: 1px solid var(--border);
+  }
+  .actions {
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    border-radius: 24px;
+    box-shadow: var(--rest);
+  }
+  .glassRoom .details {
+    background: var(--glass);
+  }
+  .inside .progress,
+  .posted {
+    background: var(--pane);
+    border-color: var(--border);
+    border-radius: 16px;
+  }
+  .docmenu button:hover,
+  .xtools button:hover,
+  .xnotes .xbox:hover,
+  button.xbox:hover {
+    border-color: var(--lilac);
+    background-color: var(--paper);
+    box-shadow:
+      0 8px 24px var(--tint),
+      var(--rim);
+  }
+  .inside h1 {
+    color: var(--ink);
+    font-size: clamp(1.45rem, 2vw, 1.9rem);
+  }
+  .inside .titleline {
+    gap: 6px;
+  }
+  .inside .titleline h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .inside .titleline > button {
+    flex-shrink: 0;
+  }
+  .xtools i {
+    background: linear-gradient(150deg, var(--lens), transparent), hsl(var(--tone) 83% 65% / 0.19);
+    color: hsl(var(--tone) 70% 37%);
+    border-radius: 15px;
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--tone) 85% 62% / 0.18),
+      var(--rim);
+  }
+  body[data-theme='dark'] .xtools i {
+    color: hsl(var(--tone) 94% 78%);
+  }
+  .dayHero {
+    border-radius: 25px;
+    box-shadow:
+      inset 0 1px 1px #ffffff94,
+      0 9px 22px var(--tint);
+    background: linear-gradient(115deg, #292763 3%, color-mix(in srgb, #292763 32%, var(--a)) 55%, #7964e4);
+  }
+  .dayAdd {
+    border-radius: 32px;
+  }
+  .dayAdd:focus-within {
+    border-color: var(--active);
+    box-shadow:
+      0 0 0 3px var(--tint),
+      var(--rest);
+  }
+  .dayAdd input:focus-visible {
+    outline: none;
+  }
+  .dayRun,
+  .taskStrip,
+  .timeGroup,
+  .moduleItem {
+    border-radius: 17px;
+  }
+  .dayChart span {
+    background: var(--tint);
+  }
+  .dayBlock .row:hover {
+    background: var(--tint);
+  }
+  .bucket {
+    margin-top: 16px;
+  }
+  .bucket h3 {
+    margin: 12px 0 6px;
+  }
+  .bucket h3 small {
+    margin-left: 4px;
+  }
+  .xboard .xtask {
+    border-radius: 15px;
+    background: var(--pane);
+    border: 1px solid var(--border);
+    box-shadow: var(--rim);
+  }
+  .xcal > div {
+    border-radius: 14px;
+    background-color: var(--pane);
+    border-color: var(--edge);
+    box-shadow: var(--rim);
+  }
+  .xcal > .xactive {
+    background: var(--lite);
+    border-color: var(--active);
+  }
+  .xcal .xactive > button {
+    color: var(--active);
+    font-weight: 680;
+  }
+  .xweek,
+  .hoursBoard {
+    background: var(--pane);
+    border-radius: 16px;
+  }
+  .xfocus,
+  .xdrop {
+    background:
+      radial-gradient(ellipse 75% 130% at 100% 110%, var(--water), transparent),
+      radial-gradient(ellipse 64% 130% at 0 0, var(--lilac), transparent), var(--glass);
+  }
+  .xfocus strong {
+    font-variant-numeric: tabular-nums;
+  }
+  .xdrop {
+    border: 1px dashed color-mix(in srgb, var(--a) 46%, var(--edge));
+  }
+  .xhours > div {
+    border-radius: 15px;
+  }
+  .xhours {
+    gap: 8px;
+    padding-block: 6px;
+  }
+  body[data-theme='dark'] :is(.p5, .bucket.overdue h3, .err) {
+    color: #ff9cad;
+  }
+  body[data-theme='dark'] .p3 {
+    color: #ffcb8c;
+  }
+  body[data-theme='dark'] .p1 {
+    color: #9dd7ff;
+  }
+
+  /* Keep documents opaque. Only toolbars and inspectors receive glass. */
+  .editor :is(.edhead, .toolbar, .formula, .stats, .strip, .props) {
+    background: var(--pane);
+    border-color: var(--border);
+  }
+  .editor .toolbar {
+    background: var(--glass);
+    box-shadow: 0 3px 12px var(--shadow);
+  }
+  .editor .officeTabs:not(:empty) {
+    margin: 6px auto;
+  }
+  .officeTabs button.iconbtn {
+    padding: 0;
+    min-width: 28px;
+  }
+  .officeTabs button[data-a='editDoc'],
+  .officeTabs button[data-a='jSheet']:not(.iconbtn) {
+    display: block;
+    max-width: min(320px, 49vw);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .editor .edhead input {
+    text-overflow: ellipsis;
+  }
+  .editor .props {
+    box-shadow: -3px 0 14px var(--shadow);
+  }
+  .editor .stats {
+    font-variant-numeric: tabular-nums;
+  }
+  .editor .stage .slide,
+  .paper,
+  .xstage,
+  .readbox {
+    box-shadow: var(--rest);
+  }
+  .paper,
+  #grid,
+  #grid input,
+  #md,
+  .readbox:not(.sepia, .night),
+  #liveMD {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  #grid th {
+    background: var(--soft);
+  }
+  .readbox,
+  #liveMD,
+  #md {
+    border-radius: 16px;
+  }
+  #liveMD:not([hidden]) {
+    padding: 18px;
+  }
+  .xstage {
+    border-radius: 20px;
+    border: 1px solid var(--edge);
+    box-shadow: var(--lift);
+  }
+  .pipMonitor:not(:empty),
+  .pdfMore,
+  #appHealth dl {
+    background: var(--lens);
+    border-radius: 17px;
+    border: 1px solid var(--border);
+  }
+}
+
+@media screen and (max-width: 760px) {
+  main > .top {
+    padding-top: env(safe-area-inset-top);
+    height: calc(61px + env(safe-area-inset-top));
+  }
+  #sidebar {
+    padding-top: env(safe-area-inset-top);
+  }
+  #sidebar .row {
+    min-height: 42px;
+  }
+  .top :is(.menu, .bell, .primary, .searchbar) {
+    height: 39px;
+  }
+  .top .searchbar {
+    padding-inline: 11px;
+  }
+  .dayBody,
+  .inside {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+  .inside .titleline {
+    flex-wrap: wrap;
+  }
+  .inside .titleline > button {
+    white-space: normal;
+    max-width: 100%;
+    padding-inline: 12px;
+  }
+  .xpills,
+  .xline > .xpills,
+  .inside > .tabs {
+    scroll-padding-inline: 6px;
+  }
+  .xpills button,
+  .inside > .tabs button {
+    padding-inline: 12px;
+    min-height: 37px;
+  }
+  .inside > .results,
+  .bucket {
+    padding-inline: 7px;
+    border-radius: 18px;
+  }
+  .inside > .results .actions {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  .docmenu button,
+  .xtools button,
+  .xboard > div,
+  .dayBlock {
+    border-radius: 18px;
+  }
+  .dayHero {
+    border-radius: 21px;
+  }
+  [data-module='tools'] .inside > .titleline + .xline {
+    flex-wrap: nowrap;
+  }
+  [data-module='tools'] .inside > .titleline + .xline button {
+    flex: 1;
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 10px 4px;
+    font-size: 0.78rem;
+    white-space: normal;
+    align-self: stretch;
+  }
+  [data-module='tools'] .inside > .titleline + .xline svg {
+    color: var(--active);
+  }
+  [data-module='tasks'] .xline:has([data-option='filter']) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  [data-module='tasks'] .xline:has([data-option='filter']) > .grow {
+    display: none;
+  }
+  [data-module='tasks'] :is(.xline:has([data-option='filter']) .xpills, [data-option='sort']) {
+    grid-column: 1 / -1;
+  }
+  [data-module='tasks'] .inside select[data-option] {
+    padding: 8px;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    width: 100%;
+  }
+  .xweek {
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .xweek button {
+    padding-inline: 1px;
+  }
+  .editor .officeTabs .xline {
+    margin: 0;
+  }
+  .officeTabs button.iconbtn {
+    padding: 0;
+    width: 30px;
+  }
+  .editor .edhead input {
+    padding-inline: 8px;
+  }
+  .xcal > div {
+    border-radius: 10px;
+  }
+  .editor .edhead,
+  .editor .toolbar {
+    padding-inline: 9px;
+  }
+  #modal {
+    --px: 16px;
+    border-radius: 24px;
+  }
+  #modal footer {
+    flex-wrap: wrap;
+  }
+  .fields :is(input, textarea, select),
+  .inside .xline :is(input, select),
+  .dayAdd input {
+    font-size: max(16px, 1rem);
+  }
+}
+@media screen and (max-width: 420px) {
+  .top .primary {
+    width: 39px;
+    padding: 0;
+    gap: 0;
+  }
+  .top .primary svg {
+    display: block;
+  }
+  .inside .titleline {
+    row-gap: 12px;
+  }
+  .inside .titleline > .primary {
+    font-size: 0.81rem;
+  }
+  [data-module='inbox'] .inside .titleline > .primary {
+    font-size: 0;
+    gap: 0;
+    width: 40px;
+  }
+  .inside .titleline > .textbtn {
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+  .inside .docrow {
+    gap: 4px;
+    padding-inline: 0;
+  }
+  .dayAdd .primary {
+    padding-inline: 12px;
+  }
+  .xline:has(#quick) .grow {
+    min-width: 0;
+  }
+  .xline:has(#quick) .primary {
+    width: 40px;
+    height: 40px;
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+  .xline:has(#quick) .primary svg {
+    display: block;
+  }
+  .inside #quick {
+    padding-inline: 10px;
+  }
+  .searchbar span {
+    min-width: 0;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  #modal[open] {
+    animation: glassOpen 0.18s ease-out;
+  }
+  .navopen #sidebar {
+    animation: glassIn 0.21s ease-out;
+  }
+  .primary,
+  .outline,
+  .xtools button,
+  .docmenu button {
+    transition:
+      box-shadow 0.18s,
+      background-color 0.18s,
+      transform 0.16s;
+  }
+  :is(.primary, .outline, .xtools button, .docmenu button):active:not(:disabled) {
+    transform: scale(0.98);
+  }
+}
+@keyframes glassOpen {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+}
+@keyframes glassIn {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app *,
+  #modal *,
+  #notice {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  body {
+    --pane: var(--paper);
+  }
+  .navopen #sidebar {
+    background: var(--railBase);
+  }
+  .sign > div,
+  #modal,
+  .glassRoom .details {
+    background: var(--paper);
+  }
+}
+@media screen and (prefers-reduced-transparency: reduce),
+  screen and (prefers-contrast: more),
+  (forced-colors: active) {
+  body,
+  body[data-theme='dark'] {
+    --frost: none;
+    --pane: var(--paper);
+    --lens: transparent;
+    --glass: var(--paper);
+    --atmosphere: var(--soft);
+    --edge: var(--border);
+    --rim: inset 0 0 transparent;
+  }
+  #sidebar,
+  .navopen #sidebar {
+    background: var(--railBase);
+  }
+  .sign > div,
+  #modal,
+  .xfocus,
+  .xdrop,
+  .glassRoom .details {
+    background: var(--paper);
+  }
+  #notice {
+    background: #1b1937;
+  }
+  .navopen .veil,
+  .chatPage.navopen .veil,
+  #modal::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #1b193760;
+  }
+}

@@ -1,0 +1,6 @@
+data/
+.env
+node_modules/
+*.log
+Hasil-MRDN-Windows-*.json
+Hasil-Sphere-Windows-*.json

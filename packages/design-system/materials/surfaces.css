@@ -1,0 +1,11 @@
+/* Solid content; layered glass is reserved for chrome and transient controls. */
+[data-sphere-surface="card"] {
+  border-radius: var(--sf-card-radius) var(--sf-card-corner) var(--sf-card-radius) var(--sf-card-radius);
+  box-shadow: var(--sf-card-shadow);
+  transition-property: box-shadow, border-color;
+  transition-duration: var(--sf-fast);
+  transition-timing-function: var(--sf-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-sphere-surface="card"]:hover { box-shadow: var(--sf-card-hover); }
+}

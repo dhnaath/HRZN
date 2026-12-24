@@ -1,0 +1,17 @@
+Satu 0.1.0 · salinan pengujian mandiri · 20 Desember 2026
+Node.js 24.24.0
+
+npm run typecheck
+  tsc --noEmit (kode keluar 0)
+
+npm test
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Duration  335ms (tests 43%, transform 30%, import 23%, worker 4%)
+
+npm run build
+  tsc --noEmit && vite build
+✓ 1702 modules transformed.
+✓ built in 297ms
+
+Hasil di atas diringkas dari proses uji sumber. Skrip e2e tidak dijalankan.
